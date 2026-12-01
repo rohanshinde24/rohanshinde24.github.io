@@ -22,6 +22,7 @@ export default function ResumeViewer() {
   }, []);
 
   useEffect(() => {
+    const previousTitle = document.title;
     document.title = 'Resume | Rohan Shinde';
     document.body.style.overflow = 'hidden';
 
@@ -36,6 +37,7 @@ export default function ResumeViewer() {
     }, 100);
 
     return () => {
+      document.title = previousTitle;
       document.body.style.overflow = 'auto';
       clearTimeout(timer);
     };
@@ -94,11 +96,11 @@ export default function ResumeViewer() {
             </button>
             <div className="w-full max-w-md bg-surface dark:bg-surface-dark rounded-lg border border-line dark:border-line-dark p-8 flex flex-col items-center">
               <h2 className="font-display text-2xl font-semibold mb-6 text-ink dark:text-ink-dark text-center">
-                Download Resume
+                Download resume
               </h2>
               <a
                 href="/resume.pdf"
-                download
+                download="Rohan_Shinde_Resume.pdf"
                 className="w-full text-center bg-accent text-white font-semibold py-3 px-6 rounded-md hover:bg-accent-hover transition-colors text-base mb-2"
                 style={{ WebkitTapHighlightColor: 'transparent' }}
               >
@@ -168,14 +170,14 @@ export default function ResumeViewer() {
             {hasError ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-surface dark:bg-surface-dark p-4">
                 <div className="text-lg text-accent dark:text-accent-dark mb-4">
-                  Failed to load resume
+                  The resume could not be displayed.
                 </div>
                 <a
                   href="/resume.pdf"
-                  download
+                  download="Rohan_Shinde_Resume.pdf"
                   className="bg-accent text-white font-semibold py-2 px-4 rounded-md hover:bg-accent-hover transition-colors"
                 >
-                  Download PDF Instead
+                  Download PDF
                 </a>
               </div>
             ) : (
@@ -193,7 +195,7 @@ export default function ResumeViewer() {
 
           <a
             href="/resume.pdf"
-            download
+            download="Rohan_Shinde_Resume.pdf"
             className="mt-4 sm:mt-6 inline-block bg-accent text-white font-semibold py-3 px-6 rounded-md hover:bg-accent-hover transition-colors text-sm sm:text-base touch-manipulation"
             style={{ WebkitTapHighlightColor: 'transparent' }}
           >

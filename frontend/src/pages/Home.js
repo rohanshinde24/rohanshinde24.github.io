@@ -1,51 +1,52 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-
-const Home = () => {
+export default function Home() {
   return (
-    <div className="w-full py-12 sm:py-20 px-4 sm:px-6 bg-canvas dark:bg-canvas-dark min-h-screen flex flex-col justify-center items-center">
-      <div className="flex flex-col items-center justify-center text-center max-w-4xl mx-auto">
-        <motion.h1
-          id="home-heading"
-          className="font-display text-5xl sm:text-7xl font-semibold mb-6 sm:mb-8 leading-[0.95] tracking-tight text-ink dark:text-ink-dark"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
-          Rohan Shinde
-        </motion.h1>
-
-        <p className="max-w-3xl mx-auto text-lg sm:text-xl leading-relaxed text-center text-ink dark:text-ink-dark mb-6 sm:mb-8">
-          Software engineer building reliable distributed systems across cloud
-          infrastructure, data, and applied AI. I am pursuing an M.S. in
-          Computer Science at USC and recently worked on fulfillment tooling at
-          Amazon.
+    <div className="page-width hero">
+      <div className="hero-intro">
+        <p className="eyebrow">Software engineer · Los Angeles</p>
+        <h1 id="home-heading">
+          Rohan Shinde<span className="name-period">.</span>
+        </h1>
+        <p className="hero-lead">
+          Backend services, distributed systems, and internal applications.
         </p>
-
-        <p className="max-w-3xl mx-auto text-base sm:text-lg leading-relaxed text-center text-muted dark:text-muted-dark mb-10 sm:mb-12">
-          My work spans Java services on AWS, event-driven Python systems,
-          distributed workflows, and applied AI. I focus on failure modes,
-          measurable performance, and systems people can depend on.
+        <p className="hero-description">
+          At Amazon, I developed Java services for investigating order
+          fulfillment issues. I’m completing an M.S. in Computer Science at USC
+          in December 2026.
         </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center w-full sm:w-auto">
-          <motion.a
-            href="#about"
-            className="w-full sm:w-auto px-6 py-3 rounded-md text-sm font-semibold transition-colors bg-accent text-white hover:bg-accent-hover dark:bg-accent-dark dark:hover:bg-accent-darkHover text-center"
+        <div className="hero-links">
+          <a className="button-primary" href="#projects">
+            View projects
+          </a>
+          <a
+            className="text-link"
+            href="https://github.com/rohanshinde24"
+            target="_blank"
+            rel="noreferrer"
           >
-            Learn More About Me
-          </motion.a>
-
-          <motion.a
-            href="#projects"
-            className="w-full sm:w-auto px-6 py-3 rounded-md text-sm font-semibold transition-colors border border-line text-ink hover:border-accent hover:text-accent dark:border-line-dark dark:text-ink-dark dark:hover:border-accent-dark dark:hover:text-accent-dark text-center"
-          >
-            View My Projects
-          </motion.a>
+            GitHub
+          </a>
+          <a className="text-link" href="mailto:rohanshi@usc.edu">
+            Email me
+          </a>
         </div>
+      </div>
+      <figure className="hero-photo">
+        <img
+          src="/images/seattle-hike.jpeg"
+          alt="Rohan hiking in the mountains near Seattle"
+          width="420"
+          height="460"
+          fetchPriority="high"
+        />
+        <figcaption>A hike in the Pacific Northwest.</figcaption>
+      </figure>
+      <div className="hero-index">
+        <span>Experience and selected work</span>
+        <p>
+          Professional experience, project implementations, and test results.
+        </p>
       </div>
     </div>
   );
-};
-
-export default Home;
+}

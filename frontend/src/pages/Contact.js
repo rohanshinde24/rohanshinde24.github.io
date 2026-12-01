@@ -1,19 +1,28 @@
-// src/pages/Contact.js
 import ContactForm from '../components/ContactForm';
 
-const Contact = () => {
+export default function Contact() {
   return (
-    <div className="w-full py-12 sm:py-20 px-4 sm:px-6 bg-surface dark:bg-surface-dark">
-      <h2 className="font-display text-4xl sm:text-5xl font-semibold mb-8 sm:mb-12 text-ink dark:text-ink-dark text-center">
-        Get In Touch
-      </h2>
-      <p className="max-w-xl mx-auto text-center text-muted dark:text-muted-dark mb-8 sm:mb-12 text-base sm:text-lg">
-        I'm always open to new opportunities, collaborations, or just a friendly
-        chat. Feel free to reach out below.
-      </p>
+    <div className="page-width section-space contact-layout">
+      <div>
+        <p className="eyebrow">Professional inquiries</p>
+        <h2 id="contact-heading">Contact</h2>
+        <p>
+          I’m seeking new graduate software engineering roles following my
+          December 2026 graduation.
+        </p>
+        <a className="contact-email" href="mailto:rohanshi@usc.edu">
+          rohanshi@usc.edu
+        </a>
+        <a
+          className="text-link"
+          href="https://linkedin.com/in/rohanshinde24"
+          target="_blank"
+          rel="noreferrer"
+        >
+          LinkedIn
+        </a>
+      </div>
       <ContactForm />
     </div>
   );
-};
-
-export default Contact;
+}

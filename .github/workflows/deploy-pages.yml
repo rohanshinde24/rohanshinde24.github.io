@@ -36,6 +36,18 @@ jobs:
         env:
           # Formspree endpoints are public and safe to embed in the client build.
           REACT_APP_FORMSPREE_ENDPOINT: ${{ vars.REACT_APP_FORMSPREE_ENDPOINT }}
+      - name: Add standard resume from protected settings
+        run: python3 ../.github/scripts/restore-resume.py build/resume.pdf
+        env:
+          PORTFOLIO_RESUME_METADATA: ${{ secrets.PORTFOLIO_RESUME_METADATA }}
+          PORTFOLIO_RESUME_PART_1: ${{ secrets.PORTFOLIO_RESUME_PART_1 }}
+          PORTFOLIO_RESUME_PART_2: ${{ secrets.PORTFOLIO_RESUME_PART_2 }}
+          PORTFOLIO_RESUME_PART_3: ${{ secrets.PORTFOLIO_RESUME_PART_3 }}
+          PORTFOLIO_RESUME_PART_4: ${{ secrets.PORTFOLIO_RESUME_PART_4 }}
+          PORTFOLIO_RESUME_PART_5: ${{ secrets.PORTFOLIO_RESUME_PART_5 }}
+          PORTFOLIO_RESUME_PART_6: ${{ secrets.PORTFOLIO_RESUME_PART_6 }}
+          PORTFOLIO_RESUME_PART_7: ${{ secrets.PORTFOLIO_RESUME_PART_7 }}
+          PORTFOLIO_RESUME_PART_8: ${{ secrets.PORTFOLIO_RESUME_PART_8 }}
       - name: Add single-page app fallback
         run: cp build/index.html build/404.html
       - name: Upload Pages artifact

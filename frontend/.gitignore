@@ -41,3 +41,6 @@ yarn-error.log*
 *.log
 *.lock
 
+# The standard resume is supplied separately from the public source tree.
+/public/resume.pdf
+

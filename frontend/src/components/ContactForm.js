@@ -1,113 +1,88 @@
-// src/components/ContactForm.js
 import { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 
 export default function ContactForm() {
-  const formRef = useRef();
-  const [status, setStatus] = useState('idle'); // "idle" | "sending" | "sent" | "error"
-  const formspreeEndpoint = process.env.REACT_APP_FORMSPREE_ENDPOINT;
-
-  const sendToFormspree = async (data) => {
-    const res = await fetch(formspreeEndpoint, {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(data),
-    });
-    return res.ok;
-  };
-
-  const onSubmit = async (e) => {
-    e.preventDefault();
+  const formRef = useRef(null);
+  const [status, setStatus] = useState('idle');
+  const endpoint = process.env.REACT_APP_FORMSPREE_ENDPOINT;
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    if (status === 'sending') return;
     setStatus('sending');
-    const form = new FormData(formRef.current);
-    const payload = {
-      name: form.get('user_name'),
-      email: form.get('user_email'),
-      message: form.get('message'),
-    };
-
+    const data = new FormData(formRef.current);
     try {
-      const ok = await sendToFormspree(payload);
-      if (ok) {
-        setStatus('sent');
-        formRef.current.reset();
-      } else {
-        setStatus('error');
-      }
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: data.get('user_name'),
+          email: data.get('user_email'),
+          message: data.get('message'),
+        }),
+      });
+      if (!response.ok) throw new Error('Message rejected');
+      setStatus('sent');
+      formRef.current.reset();
     } catch {
       setStatus('error');
     }
   };
-
-  if (!formspreeEndpoint) {
+  if (!endpoint)
     return (
-      <div className="max-w-xl mx-auto border border-line dark:border-line-dark p-6 sm:p-8 text-center">
-        <p className="text-ink dark:text-ink-dark font-medium mb-2">
-          Prefer email?
-        </p>
-        <p className="text-sm text-muted dark:text-muted-dark mb-5">
-          The contact form is being configured. In the meantime, I&apos;d be
-          glad to hear from you directly.
-        </p>
+      <div className="contact-note">
+        <h3>Email inquiries</h3>
+        <p>Please include the role or project details in your message.</p>
         <a
+          className="button-primary"
           href="mailto:rohanshi@usc.edu?subject=Portfolio%20inquiry"
-          className="inline-flex px-5 py-3 bg-ink dark:bg-ink-dark text-surface dark:text-surface-dark font-medium rounded-md hover:bg-accent dark:hover:bg-accent-dark transition-colors"
         >
-          Email Rohan
+          Send email
         </a>
       </div>
     );
-  }
-
   return (
-    <form
-      ref={formRef}
-      onSubmit={onSubmit}
-      className="max-w-xl mx-auto space-y-6"
-    >
-      <input
-        type="text"
-        name="user_name"
-        placeholder="Your Name"
-        required
-        className="w-full px-4 py-3 border border-line dark:border-line-dark rounded-md bg-canvas dark:bg-canvas-dark text-ink dark:text-ink-dark placeholder:text-muted focus:border-accent focus:ring-accent"
-      />
-      <input
-        type="email"
-        name="user_email"
-        placeholder="Your Email"
-        required
-        className="w-full px-4 py-3 border border-line dark:border-line-dark rounded-md bg-canvas dark:bg-canvas-dark text-ink dark:text-ink-dark placeholder:text-muted focus:border-accent focus:ring-accent"
-      />
-      <textarea
-        name="message"
-        placeholder="Your Message"
-        required
-        rows="5"
-        className="w-full px-4 py-3 border border-line dark:border-line-dark rounded-md bg-canvas dark:bg-canvas-dark text-ink dark:text-ink-dark placeholder:text-muted focus:border-accent focus:ring-accent"
-      />
-
-      <motion.button
+    <form className="contact-form" ref={formRef} onSubmit={onSubmit}>
+      <div className="form-pair">
+        <label htmlFor="contact-name">
+          Name
+          <input
+            id="contact-name"
+            name="user_name"
+            autoComplete="name"
+            required
+          />
+        </label>
+        <label htmlFor="contact-email">
+          Email
+          <input
+            id="contact-email"
+            name="user_email"
+            type="email"
+            autoComplete="email"
+            required
+          />
+        </label>
+      </div>
+      <label htmlFor="contact-message">
+        Message
+        <textarea id="contact-message" name="message" rows="4" required />
+      </label>
+      <button
+        className="button-primary"
         type="submit"
         disabled={status === 'sending'}
-        className="bg-accent hover:bg-accent-hover dark:bg-accent-dark dark:hover:bg-accent-darkHover text-white font-semibold py-3 px-6 rounded-md w-full transition-colors disabled:opacity-60"
       >
-        {status === 'sending' ? 'Sending...' : 'Send Message'}
-      </motion.button>
-
-      {status === 'sent' && (
-        <p className="text-accent dark:text-accent-dark text-center">
-          Message sent. I’ll be in touch soon.
-        </p>
-      )}
-      {status === 'error' && (
-        <p className="text-accent dark:text-accent-dark text-center">
-          Something went wrong. Please try again.
-        </p>
-      )}
+        {status === 'sending' ? 'Sending…' : 'Send message'}
+      </button>
+      <p role="status" aria-live="polite">
+        {status === 'sent'
+          ? 'Message sent.'
+          : status === 'error'
+            ? 'The message could not be sent. Please try again or email rohanshi@usc.edu.'
+            : ''}
+      </p>
     </form>
   );
 }

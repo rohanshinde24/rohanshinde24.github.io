@@ -4,7 +4,7 @@ export const education = [
     location: 'Los Angeles, CA',
     degree: 'Master of Science in Computer Science',
     period: 'Jan 2025 – Dec 2026 (Expected)',
-    gpa: 3.75,
+    gpa: 3.71,
     coursework: [
       'Analysis of Algorithms',
       'Database Systems',
@@ -14,7 +14,7 @@ export const education = [
     ],
   },
   {
-    institution: 'Dr.Vishwanath Karad MIT World Peace University',
+    institution: 'Dr. Vishwanath Karad MIT World Peace University',
     location: 'Pune, MH',
     degree: 'Bachelor of Technology in Computer Science and Engineering',
     period: '2020 – 2024',

@@ -6,8 +6,8 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        canvas: { DEFAULT: '#F7F4EE', dark: '#171B18' },
-        surface: { DEFAULT: '#FFFDF8', dark: '#202621' },
+        canvas: { DEFAULT: '#FAFAF7', dark: '#171B18' },
+        surface: { DEFAULT: '#FFFFFF', dark: '#202621' },
         ink: { DEFAULT: '#1F2521', dark: '#F3EFE6' },
         muted: { DEFAULT: '#5E665F', dark: '#B9C0B6' },
         line: { DEFAULT: '#D8D4CA', dark: '#39423A' },

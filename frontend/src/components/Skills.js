@@ -1,83 +1,78 @@
-import SectionWrapper from './SectionWrapper';
-
-const SKILL_CATEGORIES = [
+const categories = [
   {
     name: 'Languages',
-    skills: ['Python', 'Java', 'C++', 'TypeScript', 'JavaScript', 'SQL', 'Go'],
+    tools: ['Java', 'Go', 'Python', 'TypeScript', 'JavaScript', 'SQL', 'C++'],
   },
   {
-    name: 'Backend & APIs',
-    skills: ['FastAPI', 'Spring Boot', 'React', 'REST APIs', 'gRPC'],
+    name: 'Frameworks and APIs',
+    tools: ['Spring Boot', 'FastAPI', 'React', 'Next.js', 'REST', 'gRPC'],
   },
   {
-    name: 'Databases & Storage',
-    skills: ['PostgreSQL', 'Redis', 'DynamoDB', 'Elasticsearch', 'S3'],
-  },
-  {
-    name: 'Cloud & Infrastructure',
-    skills: [
-      'AWS',
-      'Docker',
+    name: 'Data and messaging',
+    tools: [
+      'PostgreSQL',
+      'DynamoDB',
+      'Redis',
+      'Kafka',
       'SQS',
+      'S3',
+      'etcd',
+      'Elasticsearch',
+    ],
+  },
+  {
+    name: 'Cloud and infrastructure',
+    tools: [
+      'AWS',
+      'Lambda',
+      'API Gateway',
+      'CDK',
+      'Docker',
+      'Kubernetes',
       'Terraform',
+    ],
+  },
+  {
+    name: 'Testing and observability',
+    tools: [
+      'JUnit',
+      'Mockito',
+      'pytest',
+      'Testcontainers',
       'GitHub Actions',
       'OpenTelemetry',
-      'Linux',
-      'Git',
     ],
   },
   {
-    name: 'AI & Agent Systems',
-    skills: [
-      'LLMs',
-      'Tool Calling',
-      'Model Routing',
-      'RAG',
-      'LLM Evaluation',
+    name: 'AI integration',
+    tools: [
+      'MCP',
+      'Tool calling',
       'LangGraph',
-    ],
-  },
-  {
-    name: 'Engineering',
-    skills: [
-      'Data Structures & Algorithms',
-      'System Design',
-      'Distributed Systems',
-      'Concurrency',
-      'Fault Tolerance',
+      'Retrieval',
+      'Model evaluation',
     ],
   },
 ];
 
 export default function Skills() {
   return (
-    <SectionWrapper id="skills" className="py-12">
-      <h2 className="font-display text-4xl sm:text-5xl font-semibold text-center mb-10 text-ink dark:text-ink-dark">
-        Technical Skills
-      </h2>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-6xl mx-auto text-left">
-        {SKILL_CATEGORIES.map((category) => (
-          <article
-            key={category.name}
-            className="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-lg p-5"
-          >
-            <h3 className="font-display text-2xl font-semibold text-ink dark:text-ink-dark mb-4">
-              {category.name}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {category.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="px-2.5 py-1 text-xs bg-accent-soft dark:bg-accent-darkSoft text-muted dark:text-muted-dark rounded"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
+    <div className="page-width section-space skills-layout">
+      <div className="section-heading">
+        <p className="eyebrow">Technical toolkit</p>
+        <h2 id="skills-heading">Skills</h2>
+        <p className="skills-intro">
+          Languages and tools I’ve used in my work and projects.
+        </p>
+      </div>
+      <div className="skills-list">
+        {categories.map(({ name, tools }) => (
+          <article key={name}>
+            <h3>{name}</h3>
+            <p>{tools.join(', ')}</p>
           </article>
         ))}
       </div>
-    </SectionWrapper>
+    </div>
   );
 }

@@ -1,5 +1,10 @@
-// export default App;
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 
 import Home from './pages/Home';
@@ -11,25 +16,27 @@ import ResumeViewer from './pages/ResumeViewer';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import ScrollProgressBar from './components/ScrollProgressBar';
 import AnimatedSection from './components/AnimatedSection';
 import Skills from './components/Skills';
-// import SkillsGraph from './components/Skills';
+
+function ScrollToSection() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
+  return null;
+}
 function MainLayout() {
   return (
     <>
-      <ScrollProgressBar />
       <Navbar />
-      <div className="min-h-screen w-full bg-canvas text-ink dark:bg-canvas-dark dark:text-ink-dark overflow-x-hidden">
-        <main className="w-full">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <div className="min-h-screen w-full">
+        <main id="main-content">
           <AnimatedSection id="home">
             <Home />
-          </AnimatedSection>
-          <AnimatedSection id="about">
-            <About />
-          </AnimatedSection>
-          <AnimatedSection id="skills">
-            <Skills />
           </AnimatedSection>
           <AnimatedSection id="experience">
             <Experience />
@@ -37,11 +44,17 @@ function MainLayout() {
           <AnimatedSection id="projects">
             <Projects />
           </AnimatedSection>
+          <AnimatedSection id="skills">
+            <Skills />
+          </AnimatedSection>
+          <AnimatedSection id="about">
+            <About />
+          </AnimatedSection>
           <AnimatedSection id="contact">
             <Contact />
           </AnimatedSection>
-          <Footer />
         </main>
+        <Footer />
       </div>
     </>
   );
@@ -50,16 +63,17 @@ function MainLayout() {
 function App() {
   return (
     <Router>
+      <ScrollToSection />
       <Helmet>
         <title>Rohan Shinde | Software Engineer</title>
         <meta
           name="description"
-          content="Software engineer building backend and distributed systems across cloud infrastructure, data, and applied AI."
+          content="Rohan Shinde, software engineer and USC computer science graduate student. Selected work in job scheduling, marketplace operations, and replicated storage."
         />
         <meta property="og:title" content="Rohan Shinde | Software Engineer" />
         <meta
           property="og:description"
-          content="Software engineer building backend and distributed systems across cloud infrastructure, data, and applied AI."
+          content="Rohan Shinde, software engineer and USC computer science graduate student. Selected work in job scheduling, marketplace operations, and replicated storage."
         />
         <meta
           property="og:image"
@@ -71,14 +85,14 @@ function App() {
         <meta name="twitter:title" content="Rohan Shinde | Software Engineer" />
         <meta
           name="twitter:description"
-          content="Software engineer building backend and distributed systems across cloud infrastructure, data, and applied AI."
+          content="Rohan Shinde, software engineer and USC computer science graduate student. Selected work in job scheduling, marketplace operations, and replicated storage."
         />
         <meta
           name="twitter:image"
           content="https://rohanshinde24.github.io/images/og-image.jpeg"
         />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <meta name="theme-color" content="#F7F4EE" />
+        <meta name="theme-color" content="#FAFAF7" />
       </Helmet>
 
       <Routes>
